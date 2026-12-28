@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefRank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#5541aa;--t:#efebff;--glow:#dfcbff">
+  <header>
+    <nav><b><i>¶</i>BriefRank</b><span>NATURAL LANGUAGE PROCESSING</span></nav>
+    <h1>Summarize a document</h1>
+    <p>Rank sentences by shared terms and choose how much repetition to allow in the summary.</p>
+  </header>
+  <main>
+    <aside><h2>Source document</h2>
+<label>Text<textarea id="data" rows="12"></textarea></label>
+<small>Split sentences with punctuation or new lines. Up to 100 sentences.</small>
+<label>Sentences to keep<input type="number" min="1" max="100" id="count"></label>
+<label>Overlap penalty · <span id="amount"></span><input type="range" min="0" max="100" id="penalty" step="5"></label>
+<button class="primary" id="go">Generate summary →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Selected sentences</h2><span class="badge">Source order</span></div>
+<article id="summary"></article>
+<div class="row"><h2>Sentence scores</h2><small>Graph rank · highest first</small></div>
+<p>Choose a sentence to inspect its closest match. Filled numbers appear in the summary.</p>
+<div id="list" class="scroll"></div>
+<article id="detail"></article>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 BriefRank</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
