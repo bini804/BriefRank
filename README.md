@@ -1,5 +1,7 @@
 # BriefRank
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Build a short extractive summary and see how sentence importance competes with repeated information.
 
 ![BriefRank retaining sentences 1, 4 and 6 from an eight-sentence campus notice, with 38.7% of the text kept and ranked score bars.](./preview.png)
@@ -25,3 +27,34 @@ The tool supports up to 100 sentences and 15,000 UTF-16 code units. It splits at
 ## Test and extend
 
 Run `node --test test.cjs` in this folder with Node.js 20 or newer. No packages are required. The eight tests exercise [engine.js](./engine.js) independently of the interface. See [app.js](./app.js) for rendering and interaction and [style.css](./style.css) for layout.
+
+## Local walkthrough
+
+![Animated walkthrough of BriefRank showing extracted summary with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/BriefRank.git
+cd BriefRank
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Sentences"] --> B["Relevance and redundancy"]
+    B --> C["Extracted summary"]
+```
+
